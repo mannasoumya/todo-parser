@@ -248,7 +248,7 @@ def check_priority(keyword_content_arr):
     return res
 
 def search_content_in_todo(whole_text, search_text):
-    text_splitter = whole_text.split(":")
+    text_splitter = whole_text.split(":", 1)
     assert len(text_splitter) > 1, "Invalid TODO Format, Expected `KEYWORD: content`"
     todo_content = text_splitter[1].strip()
     return search_text.lower() in todo_content.lower()
